@@ -44,7 +44,13 @@ http {
 To run it:
 
 1. [Sign up](https://app.vpndetection.io/auth/signup?utm_source=readme&utm_medium=referral&utm_campaign=lua-resty-vpndetection) and copy your key from the console. It's free, without a card, and enough to recognize VPNs, Tor and privacy relays.
-2. Put the library, which is one file, next to [lua-resty-http](https://github.com/ledgetech/lua-resty-http), which it sends its requests with:
+2. Install the library [from LuaRocks](https://luarocks.org/modules/vpndetection/lua-resty-vpndetection). That brings [lua-resty-http](https://github.com/ledgetech/lua-resty-http) along, which it sends its requests with:
+
+```bash
+sudo luarocks --lua-version=5.1 install lua-resty-vpndetection
+```
+
+No LuaRocks on that server? The library is one file, so you can put it there yourself:
 
 ```bash
 opm get ledgetech/lua-resty-http
