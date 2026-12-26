@@ -638,11 +638,12 @@ local function tell_all(found)
     tell("Hosting", flag_of(found, { "hosting" }))
 end
 
---- Drops every header a visitor sent under one of these names, which is what lets your app trust the ones it gets.
+--- Drops every header a visitor sent under one of these names, which is what lets your app trust the ones it gets. Some
+-- app servers read any mark in a name as a dash, X~VPNDetection-Tor too, so each spelling goes.
 -- access does it by itself: call this in a location that reaches the same app without it.
 function _M.strip()
     for name in pairs(ngx.req.get_headers(0, true)) do
-        if name:lower():gsub("[_.]", "-"):find("^x%-vpndetection") then
+        if name:lower():gsub("[^%w]", "-"):find("^x%-vpndetection") then
             ngx.req.clear_header(name)
         end
     end
