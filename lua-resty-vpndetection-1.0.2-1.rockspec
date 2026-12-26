@@ -1,8 +1,8 @@
 package = "lua-resty-vpndetection"
-version = "1.0.1-1"
+version = "1.0.2-1"
 source = {
     url = "git+https://github.com/vpndetection-io/lua-resty-vpndetection.git",
-    tag = "v1.0.1",
+    tag = "v1.0.2",
 }
 description = {
     summary = "Refuse visitors on a VPN, Tor or a proxy, or tell your app about them, with VPNDetection",

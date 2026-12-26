@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.2 - 2026-12-26
+
+### Fixes
+
+- Drop a visitor's own headers under the library's names in any spelling, `X~VPNDetection-Tor` too. With nginx's `ignore_invalid_headers off`, an app server that reads every mark in a name as a dash took one for the real header ([`aa89054`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/aa890546acaca5577d84d04866db5d38dc55aa72))
+
 ## 1.0.1 - 2026-12-26
 
 ### Features
