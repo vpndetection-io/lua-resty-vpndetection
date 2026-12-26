@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.1 - 2026-12-26
+
+### Features
+
+- Install the library from LuaRocks, with lua-resty-http beside it ([`1694e5e`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/1694e5eb1e0e99cdbaaf748e8be956d2b150dd15)), ([`233c7bb`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/233c7bba763d94403f207492972af66cd2e2adfa))
+
+### Fixes
+
+- Leave the server's list in place where a policy's own is blank text, as an unset variable leaves it. With a blank `allow_countries` that policy let every country in, and with a blank `block` everybody. An empty table, `{}`, still lifts the server's list ([`71f0f5b`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/71f0f5b918946782a99fab407db11b93bc38a993)), ([`233c7bb`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/233c7bba763d94403f207492972af66cd2e2adfa))
+
 ## 1.0.0 - 2026-12-26
 
 ### Features
