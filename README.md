@@ -107,7 +107,7 @@ require("resty.vpndetection").setup({
 })
 ```
 
-That location then has `access_by_lua_block { require("resty.vpndetection").access("office") }`. To lift one of the server's lists there, give the policy an empty one, as in `allow_countries = {}`. Blank text doesn't, so a variable you forgot to set opens nothing.
+That location then has `access_by_lua_block { require("resty.vpndetection").access("office") }`. To lift one of the server's lists there, set it to `false` in the policy, as in `allow_countries = false`. An empty list keeps the server's, so a variable you forgot to set opens nothing.
 
 If it also has `satisfy any` and a password, put `ngx.exit(ngx.DECLINED)` after the call. OpenResty takes a Lua block that simply ends as permission, and the password is never asked for.
 
