@@ -2,6 +2,18 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.0 - 2026-12-26
+
+A policy lifts one of the server's lists with `false` now. If yours has an empty table there, such as `allow_countries = {}`, write `false` in its place.
+
+### Features
+
+- Ask with `spared` whether a visitor would go through without a lookup, in a plugin for another gateway that can't read its key ([`b8ee642`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/b8ee642f0359cd2bbfe5d56bdd0386f7a477729e))
+
+### Fixes
+
+- Keep the server's list where a policy's is empty, as `{ os.getenv("OFFICE") }` is while that variable is unset. A policy with such an `allow_countries` let every country in ([`b8ee642`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/b8ee642f0359cd2bbfe5d56bdd0386f7a477729e))
+
 ## 1.0.2 - 2026-12-26
 
 ### Fixes
