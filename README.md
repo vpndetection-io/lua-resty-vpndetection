@@ -47,7 +47,7 @@ To run it:
 2. Install the library [from LuaRocks](https://luarocks.org/modules/vpndetection/lua-resty-vpndetection). That brings [lua-resty-http](https://github.com/ledgetech/lua-resty-http) along, which it sends its requests with:
 
 ```bash
-sudo luarocks --lua-version=5.1 install lua-resty-vpndetection
+sudo luarocks --lua-version=5.1 --tree=/usr/local install lua-resty-vpndetection
 ```
 
 No LuaRocks on that server? The library is one file, so you can put it there yourself:
@@ -107,7 +107,7 @@ require("resty.vpndetection").setup({
 })
 ```
 
-That location then has `access_by_lua_block { require("resty.vpndetection").access("office") }`.
+That location then has `access_by_lua_block { require("resty.vpndetection").access("office") }`. To lift one of the server's lists there, give the policy an empty one, as in `allow_countries = {}`. Blank text doesn't, so a variable you forgot to set opens nothing.
 
 If it also has `satisfy any` and a password, put `ngx.exit(ngx.DECLINED)` after the call. OpenResty takes a Lua block that simply ends as permission, and the password is never asked for.
 
