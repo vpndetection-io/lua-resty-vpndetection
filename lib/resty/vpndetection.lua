@@ -117,6 +117,10 @@ end
 
 local MAPPED = ("\0"):rep(10) .. "\255\255"
 
+local function dotted(address)
+    return ("%d.%d.%d.%d"):format(address:byte(1, 4))
+end
+
 local function parse_address(text)
     if not text:find(":", 1, true) then
         return parse_four(text)
@@ -557,14 +561,17 @@ local function keep(dict, key, found, ttl)
     dict:set(key, cjson.encode(found), math.max(SHARED_TTL, ttl))
 end
 
--- The phases nginx lets Lua open a connection in.
-local CONNECTS = { rewrite = true, access = true, content = true, timer = true, ssl_cert = true }
+-- The phases a lookup may open a connection in.
+local CONNECTS = {
+    server_rewrite = true, rewrite = true, access = true, content = true, timer = true, ssl_cert = true,
+    ssl_client_hello = true,
+}
 
--- What the API says of an address, or a table with error and message. Every worker shares the answer, and requests from
--- one address that arrive together wait for one lookup.
-local function look_up(settings, ip)
+-- What the API says of an address, given in bytes and as text, or a table with error and message. Every worker shares the
+-- answer, however the address was written, and requests from one address that arrive together wait for one lookup.
+local function look_up(settings, address, ip)
     local dict = ngx.shared[settings.dict]
-    local key, rest, failures = settings.keys .. "ip:" .. ip, settings.keys .. "rest", settings.keys .. "failures"
+    local key, rest, failures = settings.keys .. "ip:" .. address, settings.keys .. "rest", settings.keys .. "failures"
     local found = kept(dict, key) or kept(dict, rest)
     if found then
         return found
@@ -579,7 +586,7 @@ local function look_up(settings, ip)
         return failure("network", tostring(err))
     end
     local waited
-    waited, err = lock:lock(settings.keys .. "lock:" .. ip)
+    waited, err = lock:lock(settings.keys .. "lock:" .. address)
     if not waited then
         return failure("network", "the lookup it waited for never ended: " .. tostring(err))
     end
@@ -755,7 +762,7 @@ local function visitor()
     if #address == 16 and address:sub(1, 12) == MAPPED then
         -- An IPv4 visitor on a listener for both.
         address = address:sub(13)
-        ip = ("%d.%d.%d.%d"):format(address:byte(1, 4))
+        ip = dotted(address)
     end
     return address, ip
 end
@@ -767,7 +774,9 @@ end
 
 --- Whether check would let this visitor through with no lookup: one at a private address, or at one allow_ips names. For
 -- a plugin whose other settings can't be read just now, its key's vault being down, say. A wrong entry raises an error.
+-- Drops first whatever the visitor sent under our headers' names, as check does.
 function _M.spared(allow_ips)
+    _M.strip()
     local address = visitor()
     return is_spared(address, ranges_of(allow_ips or {}))
 end
@@ -783,7 +792,7 @@ function _M.check(settings)
         return nil
     end
 
-    local found = look_up(settings, ip)
+    local found = look_up(settings, address, ip)
     if found.error then
         ngx.ctx.vpndetection = { error = found.error, matched = {} }
         say(settings, "a lookup failed (" .. found.error .. "): " .. found.message, 60)
@@ -833,10 +842,11 @@ function _M.lookup(ip)
     if not base then
         return nil, "setup was never called: call it in init_by_lua"
     end
-    if type(ip) ~= "string" or not parse_address(ip) then
+    local address = type(ip) == "string" and parse_address(ip)
+    if not address then
         return nil, "not an IP address"
     end
-    local found = look_up(base, ip)
+    local found = look_up(base, address, #address == 4 and dotted(address) or ip)
     if found.error then
         return nil, found.error
     end
