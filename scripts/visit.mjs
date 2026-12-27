@@ -103,6 +103,7 @@ assert.deepEqual([longhand.body.trim(), await times('2606:4700::2222')], ['US US
 // A plugin that can't read its key lets in whom check would, without what they say of themselves.
 assert.deepEqual(await app('spared.test', '203.0.113.9', forged), {});
 assert.equal((await visit('spared.test', '185.65.134.1')).status, 403);
+assert.equal((await app('asked.test', '81.2.69.142', forged)).country, 'GB', 'what access told the app stays');
 
 // The two phases before a location is picked.
 assert.equal((await visit('early.test', '185.65.134.1')).status, 403, 'refused in server_rewrite');

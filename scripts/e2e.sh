@@ -134,6 +134,16 @@ http {
         }
     }
     server {
+        listen 80; server_name asked.test;
+        location / {
+            access_by_lua_block {
+                require("resty.vpndetection").access("refuse")
+                require("resty.vpndetection").spared("203.0.113.0/24")
+            }
+            proxy_pass http://stand-in:9002;
+        }
+    }
+    server {
         listen 80; server_name twice.test;
         location / {
             access_by_lua_block { require("resty.vpndetection").access() }

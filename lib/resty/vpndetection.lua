@@ -774,9 +774,11 @@ end
 
 --- Whether check would let this visitor through with no lookup: one at a private address, or at one allow_ips names. For
 -- a plugin whose other settings can't be read just now, its key's vault being down, say. A wrong entry raises an error.
--- Drops first whatever the visitor sent under our headers' names, as check does.
+-- Drops first whatever the visitor sent under our headers' names, as check does, unless check ran: those are ours then.
 function _M.spared(allow_ips)
-    _M.strip()
+    if not ngx.ctx.vpndetection then
+        _M.strip()
+    end
     local address = visitor()
     return is_spared(address, ranges_of(allow_ips or {}))
 end
