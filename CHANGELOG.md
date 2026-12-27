@@ -2,6 +2,14 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.1 - 2026-12-27
+
+### Fixes
+
+- Answer `lookup(ngx.var.remote_addr)` from what `access` found, on a listener for IPv4 and IPv6. It asked again, and found nothing in the log phase ([`368017c`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/368017ced05314c8f8099853218cb02dae65aed4))
+- Look visitors up in `server_rewrite_by_lua` and `ssl_client_hello_by_lua` too ([`368017c`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/368017ced05314c8f8099853218cb02dae65aed4))
+- In `spared`, drop what a visitor sends under the library's own header names, as `access` does. The app behind it could take them for ours ([`368017c`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/368017ced05314c8f8099853218cb02dae65aed4)), ([`b835c1a`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/b835c1af96024e77f5b0060aac3ae6e505e7c699))
+
 ## 1.1.0 - 2026-12-26
 
 A policy lifts one of the server's lists with `false` now. If yours has an empty table there, such as `allow_countries = {}`, write `false` in its place.
