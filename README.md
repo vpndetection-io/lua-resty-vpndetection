@@ -171,7 +171,7 @@ A list can also be text with commas or spaces between, the way an environment va
 | `allow_countries` | | the only countries to let in; use this one or the one above |
 | `block_asns` | | networks to refuse, as `AS64500` |
 | `block_companies` | | companies to refuse by domain or full name, with semicolons between if it's text |
-| `block_message` | | your own sentence for the page a refused visitor reads |
+| `block_message` | | your own sentence for the page a visitor your rules refuse reads |
 | `fail_closed` | `false` | `true` refuses everybody while no answer comes |
 | `forward` | `true` | `false` sends the app only `Matched` and `Error` |
 | `timeout_ms` | `2500` | how long a visitor may wait for a lookup |
