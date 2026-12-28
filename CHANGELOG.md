@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.2 - 2026-12-28
+
+### Fixes
+
+- Ask a visitor who couldn't be looked up to try again in a minute. With `fail_closed` on, they read your `block_message`, which may tell them to turn off a VPN they don't have ([`13889dc`](https://github.com/vpndetection-io/lua-resty-vpndetection/commit/13889dc90304698593a412f5978a8e5b86c7e692))
+
 ## 1.1.1 - 2026-12-27
 
 ### Fixes
