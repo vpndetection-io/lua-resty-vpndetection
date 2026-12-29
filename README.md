@@ -155,7 +155,7 @@ What `block` can name:
 
 One that your key doesn't answer never matches, and the error log tells you once an hour. Which plan answers what is on the [pricing page](https://vpndetection.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=lua-resty-vpndetection).
 
-**A privacy relay is judged by `relay` and nothing else.** Many of its addresses are on hosting networks or in proxy pools as well, and those rules would turn iPhones away. **A crawler whose operator vouches for its address always gets in**, if your plan answers that. If it doesn't, list the ranges Google and Bing publish in `allow_ips` before you refuse `hosting`, or your pages leave their results.
+**A privacy relay is never refused for `hosting` or a proxy signal.** Many of its addresses are on hosting networks or in proxy pools as well, and those rules would turn iPhones away. `vpn` does count, since a few company gateways share an address with a VPN service. **A crawler whose operator vouches for its address always gets in**, if your plan answers that. If it doesn't, list the ranges Google and Bing publish in `allow_ips` before you refuse `hosting`, or your pages leave their results.
 
 ## Settings
 
